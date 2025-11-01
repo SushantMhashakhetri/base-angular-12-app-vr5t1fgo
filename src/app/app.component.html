@@ -1,0 +1,78 @@
+<div class="video-player-container">
+  <div class="video-wrapper">
+    <video
+      #videoPlayer
+      [src]="videoUrl"
+      class="video-element"
+      crossorigin="anonymous">
+    </video>
+  </div>
+
+  <div class="timeline-strip-container">
+    <div class="thumbnails-strip">
+      <div
+        *ngFor="let thumbnail of thumbnails"
+        class="thumbnail-strip-item"
+        (click)="jumpToTime(thumbnail.time)"
+        [class.active]="currentTime >= thumbnail.time && currentTime < thumbnail.time + (duration / thumbnails.length)">
+        <img [src]="thumbnail.url" [alt]="'Frame at ' + formatTime(thumbnail.time)">
+        <span class="thumbnail-strip-time">{{ formatTime(thumbnail.time) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-container">
+    <div class="controls-row">
+      <div class="left-controls">
+         <div class="time-current">{{ formatTime(currentTime) }} / {{ formatTime(duration) }}</div>
+       
+
+       
+      </div>
+
+      <div class="center-controls">
+      <button class="control-btn" (click)="skipBackward(10)" title="Skip back 10s">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M11.99 5V1L6 6.99L11.99 13V9C15.31 9 17.99 11.68 17.99 15C17.99 18.32 15.31 21 11.99 21C8.67 21 5.99 18.32 5.99 15H3.99C3.99 19.42 7.57 23 11.99 23C16.41 23 19.99 19.42 19.99 15C19.99 10.58 16.41 7 11.99 7V5Z" fill="currentColor"/>
+        <text x="12" y="17" text-anchor="middle" font-size="8" fill="currentColor" font-weight="bold">10</text>
+      </svg>
+    </button>
+
+    <button class="control-btn play-btn" (click)="togglePlayPause()" title="Play/Pause">
+      <svg *ngIf="!isPlaying" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+      </svg>
+      <svg *ngIf="isPlaying" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M6 4H10V20H6V4ZM14 4H18V20H14V4Z" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <button class="control-btn" (click)="skipForward(10)" title="Skip forward 10s">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 5V1L18 6.99L12 13V9C8.69 9 6 11.68 6 15C6 18.32 8.69 21 12 21C15.31 21 18 18.32 18 15H20C20 19.42 16.42 23 12 23C7.58 23 4 19.42 4 15C4 10.58 7.58 7 12 7V5Z" fill="currentColor"/>
+        <text x="12" y="17" text-anchor="middle" font-size="8" fill="currentColor" font-weight="bold">10</text>
+      </svg>
+    </button>
+      </div>
+
+      <div class="right-controls">
+        <div class="speed-control">
+          <button class="control-btn" (click)="toggleSpeedMenu()" title="Playback speed">
+            {{ playbackSpeed }}x
+          </button>
+          <div class="speed-menu" *ngIf="showSpeedMenu">
+            <button
+              *ngFor="let speed of availableSpeeds"
+              class="speed-option"
+              [class.active]="playbackSpeed === speed"
+              (click)="setPlaybackSpeed(speed)">
+              {{ speed }}x
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
